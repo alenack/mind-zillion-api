@@ -8,30 +8,21 @@ public static class EmployeeConstants
 
     public const string SelectAllEmployeesSql = """
         SELECT employee_id, first_name, middle_name, last_name, mobile_number, email
-        FROM public.employees
-        ORDER BY employee_id;
+        FROM public.sp_get_employees();
         """;
 
     public const string InsertEmployeeSql = """
-        INSERT INTO public.employees (first_name, middle_name, last_name, mobile_number, email)
-        VALUES (@first_name, @middle_name, @last_name, @mobile_number, @email)
-        RETURNING employee_id, first_name, middle_name, last_name, mobile_number, email;
+        SELECT employee_id, first_name, middle_name, last_name, mobile_number, email
+        FROM public.sp_insert_employee(@first_name, @middle_name, @last_name, @mobile_number, @email);
         """;
 
     public const string UpdateEmployeeSql = """
-        UPDATE public.employees
-        SET first_name = @first_name,
-            middle_name = @middle_name,
-            last_name = @last_name,
-            mobile_number = @mobile_number,
-            email = @email
-        WHERE employee_id = @employee_id
-        RETURNING employee_id, first_name, middle_name, last_name, mobile_number, email;
+        SELECT employee_id, first_name, middle_name, last_name, mobile_number, email
+        FROM public.sp_update_employee(@employee_id, @first_name, @middle_name, @last_name, @mobile_number, @email);
         """;
 
     public const string DeleteEmployeeSql = """
-        DELETE FROM public.employees
-        WHERE employee_id = @employee_id;
+        SELECT public.sp_delete_employee(@employee_id);
         """;
 
     public static class Params
@@ -52,5 +43,6 @@ public static class EmployeeConstants
         public const string LastName = "last_name";
         public const string MobileNumber = "mobile_number";
         public const string Email = "email";
+        public const string IsDelete = "is_delete";
     }
 }

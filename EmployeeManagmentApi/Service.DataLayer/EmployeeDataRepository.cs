@@ -69,8 +69,8 @@ public sealed class EmployeeDataRepository
         await using var command = new NpgsqlCommand(EmployeeConstants.DeleteEmployeeSql, connection);
         command.Parameters.AddWithValue(EmployeeConstants.Params.EmployeeId, id);
 
-        int affectedRows = await command.ExecuteNonQueryAsync();
-        return affectedRows > 0;
+        var result = await command.ExecuteScalarAsync();
+        return result is true;
     }
 
     private static void AddEmployeeParameters(NpgsqlCommand command, EmployeeSaveRequest request)

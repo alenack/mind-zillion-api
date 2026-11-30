@@ -1,6 +1,5 @@
 using EmployeeManagementApi.Service.BusinessLayer;
 using EmployeeManagementApi.Service.DataLayer;
-using EmployeeManagementApi.Service.DataLayer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +17,7 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.WebHost.UseUrls("http://0.0.0.0:5268");
 var app = builder.Build();
 
 app.UseCors();

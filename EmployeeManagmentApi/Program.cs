@@ -1,11 +1,11 @@
-using EmployeeManagementApi.Service.BusinessLayer;
+﻿using EmployeeManagementApi.Service.BusinessLayer;
 using EmployeeManagementApi.Service.DataLayer;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddScoped<EmployeeDataRepository>();
-builder.Services.AddScoped<EmployeeBusinessService>();
+builder.Services.AddScoped<IEmployeeDataRepository, EmployeeDataRepository>();
+builder.Services.AddScoped<IEmployeeBusinessService, EmployeeBusinessService>();
 
 builder.Services.AddCors(options =>
 {

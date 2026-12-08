@@ -3,7 +3,7 @@ using Npgsql;
 
 namespace EmployeeManagementApi.Service.DataLayer;
 
-public sealed class EmployeeDataRepository
+public sealed class EmployeeDataRepository : IEmployeeDataRepository
 {
     private readonly string _connectionString;
 

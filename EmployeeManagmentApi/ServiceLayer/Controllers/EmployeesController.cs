@@ -8,9 +8,9 @@ namespace EmployeeManagementApi.ServiceLayer.Controllers;
 [Route(EmployeeConstants.EmployeesRoute)]
 public sealed class EmployeesController : ControllerBase
 {
-    private readonly EmployeeBusinessService _businessService;
+    private readonly IEmployeeBusinessService _businessService;
 
-    public EmployeesController(EmployeeBusinessService businessService)
+    public EmployeesController(IEmployeeBusinessService businessService)
     {
         _businessService = businessService;
     }

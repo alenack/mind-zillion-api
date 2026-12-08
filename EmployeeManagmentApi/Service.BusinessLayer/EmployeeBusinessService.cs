@@ -3,11 +3,11 @@ using EmployeeManagementApi.Service.DataLayer;
 
 namespace EmployeeManagementApi.Service.BusinessLayer;
 
-public sealed class EmployeeBusinessService
+public sealed class EmployeeBusinessService : IEmployeeBusinessService
 {
-    private readonly EmployeeDataRepository _dataRepository;
+    private readonly IEmployeeDataRepository _dataRepository;
 
-    public EmployeeBusinessService(EmployeeDataRepository dataRepository)
+    public EmployeeBusinessService(IEmployeeDataRepository dataRepository)
     {
         _dataRepository = dataRepository;
     }
